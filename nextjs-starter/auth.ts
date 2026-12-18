@@ -2,15 +2,17 @@ import NextAuth from "next-auth";
 import type { NextAuthConfig } from "next-auth";
 import { ClavexProvider } from "@clavex/nextauth-provider";
 
+const provider = ClavexProvider({
+  issuer: process.env.CLAVEX_ISSUER!,
+  clientId: process.env.CLAVEX_CLIENT_ID!,
+  clientSecret: process.env.CLAVEX_CLIENT_SECRET!,
+  // Refresh requires a separate server-side rotation policy.
+  scope: "openid email profile offline_access",
+});
+
 export const config: NextAuthConfig = {
   providers: [
-    ClavexProvider({
-      issuer: process.env.CLAVEX_ISSUER!,
-      clientId: process.env.CLAVEX_CLIENT_ID!,
-      clientSecret: process.env.CLAVEX_CLIENT_SECRET!,
-      // Request offline_access so Auth.js can refresh the token silently.
-      scope: "openid email profile offline_access",
-    }),
+    { ...provider, checks: [...provider.checks] },
   ],
   callbacks: {
     async jwt({ token, account, profile }) {

@@ -1,4 +1,4 @@
-import { BrowserRouter, Route, Routes } from "react-router-dom";
+import { Link, BrowserRouter, Route, Routes } from "react-router-dom";
 import { useUser } from "@clavex/react";
 import Home from "./pages/Home.js";
 import Dashboard from "./pages/Dashboard.js";
@@ -8,12 +8,11 @@ import ProtectedRoute from "./components/ProtectedRoute.js";
 
 function Navbar() {
   const { user, isSignedIn } = useUser();
-  const { signOut } = { signOut: () => {} }; // replaced below
 
   return (
     <nav
       style={{
-        display: "flex",
+        display: "flex", flexWrap: "wrap",
         alignItems: "center",
         gap: "1rem",
         padding: "0.75rem 1.5rem",
@@ -21,18 +20,18 @@ function Navbar() {
         fontFamily: "sans-serif",
       }}
     >
-      <a href="/" style={{ fontWeight: 700, textDecoration: "none", color: "inherit" }}>
+      <Link to="/" style={{ fontWeight: 700, textDecoration: "none", color: "inherit" }}>
         My App
-      </a>
+      </Link>
       <div style={{ flex: 1 }} />
       {isSignedIn && (
         <>
-          <a href="/dashboard" style={{ textDecoration: "none", color: "#4b5563", fontSize: "0.9rem" }}>
+          <Link to="/dashboard" style={{ textDecoration: "none", color: "#4b5563", fontSize: "0.9rem" }}>
             Dashboard
-          </a>
-          <a href="/security" style={{ textDecoration: "none", color: "#4b5563", fontSize: "0.9rem" }}>
+          </Link>
+          <Link to="/security" style={{ textDecoration: "none", color: "#4b5563", fontSize: "0.9rem" }}>
             Security
-          </a>
+          </Link>
           <span style={{ fontSize: "0.875rem", color: "#6b7280" }}>{user?.email}</span>
         </>
       )}

@@ -1,6 +1,6 @@
 import { auth } from "@/auth";
 import { redirect } from "next/navigation";
-import { PasskeyEnrollment } from "@clavex/ui";
+import { PasskeyEnrollment } from "@/components/PasskeyEnrollment";
 
 export default async function SecurityPage() {
   const session = await auth();
@@ -24,11 +24,6 @@ export default async function SecurityPage() {
       <PasskeyEnrollment
         title="Add a passkey"
         description="Sign in faster with biometrics or a security key — no password required."
-        onSuccess={() => {
-          // In a Client Component you'd show a toast here.
-          // Server components can't use react-hot-toast, so we log instead.
-          console.log("Passkey enrolled!");
-        }}
       />
     </div>
   );

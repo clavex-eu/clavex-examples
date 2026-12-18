@@ -8,8 +8,8 @@ Vite + React SPA starter using [`@clavex/react`](https://clavex.io/docs/sdk/reac
 
 ```bash
 cp .env.example .env.local   # fill in your Clavex credentials
-npm install
-npm run dev                  # http://localhost:5173
+npm ci
+npm run dev                  # http://127.0.0.1:5173
 ```
 
 ## Environment variables
@@ -31,7 +31,7 @@ src/
     Home.tsx        Landing page with sign-in button + passkey login
     Dashboard.tsx   Protected — user profile + org info
     Security.tsx    Protected — passkey enrollment
-    Callback.tsx    OIDC redirect callback handler
+    Callback.tsx    Shows callback progress while the provider redeems the code
   components/
     ProtectedRoute.tsx   Redirect to home if not signed in
 ```
@@ -41,3 +41,16 @@ src/
 - [@clavex/react SDK](https://clavex.io/docs/sdk/react)
 - [PKCE flow](https://clavex.io/docs/oidc/pkce)
 - [Passkeys](https://clavex.io/docs/passkeys)
+
+## Local registration and upgrades
+
+Use Node.js 24 LTS (24.11+) with the checked-in Vite 8 and React Router 7 lock.
+For the loopback dev server register `http://127.0.0.1:5173/callback` exactly and
+allow that origin for browser token requests. Register the origin as a post-logout
+destination only where supported. For HTTPS-only policies use trusted local TLS
+and matching registered URLs. Preview defaults to port 4173 and needs its own
+registration. The issuer controls whether a logout redirect is accepted.
+Use `npm run build` before `npm run preview`. Never expose these servers externally.
+
+The provider handles the callback once. Internal navigation preserves in-memory
+session state. A full reload can require sign-in again.

@@ -5,7 +5,7 @@ import { Navbar } from "@/components/Navbar";
 
 export const metadata: Metadata = {
   title: "Clavex Next.js Starter",
-  description: "Next.js 14 App Router starter with Clavex identity",
+  description: "Next.js 16 App Router starter with Clavex identity",
 };
 
 export default async function RootLayout({

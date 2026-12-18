@@ -15,12 +15,10 @@ export function Providers({
 }) {
   return (
     <SessionProvider session={session}>
-      {/*
-       * ClavexProvider reads NEXT_PUBLIC_CLAVEX_URL + NEXT_PUBLIC_CLAVEX_CLIENT_ID
-       * from env vars automatically — no props required (zero-config).
-       * It powers the PasskeyEnrollment and OrganizationSwitcher UI widgets.
-       */}
-      <ClavexProvider>{children}</ClavexProvider>
+      <ClavexProvider
+        issuer={process.env.NEXT_PUBLIC_CLAVEX_URL!}
+        clientId={process.env.NEXT_PUBLIC_CLAVEX_CLIENT_ID!}
+      >{children}</ClavexProvider>
     </SessionProvider>
   );
 }

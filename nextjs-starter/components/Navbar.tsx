@@ -9,7 +9,7 @@ export function Navbar() {
   return (
     <nav
       style={{
-        display: "flex",
+        display: "flex", flexWrap: "wrap",
         alignItems: "center",
         gap: "1rem",
         padding: "0.75rem 1.5rem",

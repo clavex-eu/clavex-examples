@@ -19,6 +19,7 @@ export default function Dashboard() {
             background: "#f9fafb",
             border: "1px solid #e5e7eb",
             borderRadius: "0.5rem",
+            maxWidth: "100%", whiteSpace: "pre-wrap", overflowWrap: "anywhere",
             padding: "1rem",
             fontSize: "0.875rem",
           }}
